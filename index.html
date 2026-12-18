@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f8ff">
+  <meta name="description" content="WeatherNow provides weather forecasts, global weather updates, air quality and intelligent weather insights.">
+  <title>WeatherNow | Smart Weather Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PUBLIC LANDING PAGE -->
+
+<div id="landingScreen">
+
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-icon">✳</span>
+      Weather<span>Now</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="landingTheme" aria-label="Toggle theme">☾</button>
+      <button class="login-btn" id="openLogin">Log in</button>
+      <button class="primary-btn" id="openSignup">Get Started →</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero section-container" id="home">
+      <div class="hero-copy">
+        <div class="hero-label">
+          <span class="live-dot"></span>
+          YOUR PERSONAL WEATHER INTELLIGENCE
+        </div>
+
+        <h1>
+          Understand the sky.<br>
+          <span>Own your day.</span>
+        </h1>
+
+        <p>
+          Explore real-time weather insights, discover global
+          locations and stay prepared with intelligent forecasts.
+          Everything about the weather, in one beautiful place.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn large-btn" id="heroStart">
+            Explore Weather <span>→</span>
+          </button>
+          <a class="secondary-btn" href="#features">Discover features ↓</a>
+        </div>
+
+        <div class="hero-trust">
+          <span>🌍 Global locations</span>
+          <span>☁ Weather insights</span>
+          <span>📅 Forecasts</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+
+        <div class="floating-label label-top">✦ Weather intelligence</div>
+
+        <div class="weather-preview">
+          <div class="preview-top">
+            <div>
+              <small>WEATHER PREVIEW</small>
+              <h3>Pune, India</h3>
+            </div>
+            <span class="preview-icon">☀️</span>
+          </div>
+
+          <div class="preview-temperature">28°</div>
+          <h3>Partly Cloudy</h3>
+          <p>Comfortable conditions for your day.</p>
+
+          <div class="preview-divider"></div>
+
+          <div class="preview-stats">
+            <div><span>💧</span><small>Humidity</small><strong>64%</strong></div>
+            <div><span>🌬️</span><small>Wind</small><strong>12 km/h</strong></div>
+            <div><span>☀️</span><small>UV Index</small><strong>4</strong></div>
+          </div>
+          <div class="sample-tag">ILLUSTRATIVE SAMPLE DATA</div>
+        </div>
+
+        <div class="floating-label label-bottom">
+          🌤️ Plan smarter. Every day.
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+
+    <section class="highlights section-container">
+      <div><strong>01</strong><span>Current weather insights</span></div>
+      <div><strong>02</strong><span>Worldwide locations</span></div>
+      <div><strong>03</strong><span>7-day weather forecast</span></div>
+      <div><strong>04</strong><span>Weather analytics</span></div>
+    </section>
+
+    <!-- OVERVIEW -->
+
+    <section class="overview section-container" id="about">
+      <div class="section-intro">
+        <span class="eyebrow">ABOUT WEATHER NOW</span>
+        <h2>Weather information.<br><span>Made beautifully simple.</span></h2>
+        <p>
+          WeatherNow is a modern weather information platform
+          designed to help people understand changing weather
+          conditions and make better everyday decisions.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <article class="overview-card overview-blue">
+          <span class="overview-icon">🌍</span>
+          <h3>Explore the world</h3>
+          <p>Search and explore weather information for different cities and locations.</p>
+        </article>
+        <article class="overview-card overview-green">
+          <span class="overview-icon">🌤️</span>
+          <h3>Understand conditions</h3>
+          <p>Explore temperature, humidity, wind speed and other weather parameters.</p>
+        </article>
+        <article class="overview-card overview-purple">
+          <span class="overview-icon">📅</span>
+          <h3>Plan ahead</h3>
+          <p>View forecast information to prepare for upcoming weather conditions.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features-section" id="features">
+      <div class="section-container">
+        <div class="section-intro centered">
+          <span class="eyebrow">WHAT YOU CAN EXPLORE</span>
+          <h2>Everything you need.<br><span>All in one weather platform.</span></h2>
+          <p>Discover the tools designed to make weather information easier to understand.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon icon-blue">🌤️</div>
+            <span class="feature-number">01</span>
+            <h3>Current Weather</h3>
+            <p>Explore temperature, feels-like conditions, humidity, wind and weather descriptions.</p>
+            <span class="feature-link">Weather overview ↗</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-green">📍</div>
+            <span class="feature-number">02</span>
+            <h3>Global Locations</h3>
+            <p>Search cities around the world and organize the locations you want to explore.</p>
+            <span class="feature-link">Explore locations ↗</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-purple">📅</div>
+            <span class="feature-number">03</span>
+            <h3>Weather Forecast</h3>
+            <p>Understand upcoming weather conditions through hourly and multi-day forecasts.</p>
+            <span class="feature-link">View forecasts ↗</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-orange">📊</div>
+            <span class="feature-number">04</span>
+            <h3>Weather Analytics</h3>
+            <p>Explore weather patterns and understand environmental changes using visual summaries.</p>
+            <span class="feature-link">Explore analytics ↗</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-pink">🌬️</div>
+            <span class="feature-number">05</span>
+            <h3>Air Quality Insights</h3>
+            <p>Understand air quality indicators and environmental conditions where supported by data.</p>
+            <span class="feature-link">Environmental insights ↗</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-yellow">🌅</div>
+            <span class="feature-number">06</span>
+            <h3>Sunrise & Sunset</h3>
+            <p>Explore daily sunrise, sunset and daylight information for selected locations.</p>
+            <span class="feature-link">Daily information ↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-section section-container" id="how-it-works">
+      <div class="section-intro centered">
+        <span class="eyebrow">SIMPLE EXPERIENCE</span>
+        <h2>Weather intelligence<br><span>in four simple steps.</span></h2>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span>01</span>
+          <div>🔎</div>
+          <h3>Search a location</h3>
+          <p>Enter the city or location you want to explore.</p>
+        </article>
+        <article class="step-card">
+          <span>02</span>
+          <div>🌤️</div>
+          <h3>Explore conditions</h3>
+          <p>Understand current weather and environmental information.</p>
+        </article>
+        <article class="step-card">
+          <span>03</span>
+          <div>📈</div>
+          <h3>View forecasts</h3>
+          <p>Explore upcoming weather information and patterns.</p>
+        </article>
+        <article class="step-card">
+          <span>04</span>
+          <div>✨</div>
+          <h3>Plan your day</h3>
+          <p>Use weather insights to make informed everyday plans.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+
+    <section class="cta-section section-container">
+      <div>
+        <span class="eyebrow">YOUR NEXT DAY STARTS HERE</span>
+        <h2>Make every day<br>weather-ready.</h2>
+        <p>Explore a smarter way to understand the weather.</p>
+      </div>
+      <button class="primary-btn large-btn" id="ctaSignup">Get Started →</button>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section section-container" id="contact">
+      <div class="contact-info">
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2>We'd love to<br><span>hear from you.</span></h2>
+        <p>
+          Have a question, suggestion or feedback about WeatherNow?
+          Send us a message and tell us how we can improve.
+        </p>
+
+        <div class="contact-detail">
+          <span>✉️</span>
+          <div>
+            <small>EMAIL SUPPORT</small>
+            <strong>support@weathernow.example</strong>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span>🌍</span>
+          <div>
+            <small>PLATFORM</small>
+            <strong>WeatherNow Weather Intelligence</strong>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <h3>Send us a message</h3>
+        <p>We welcome your feedback.</p>
+
+        <label for="contactName">Your name</label>
+        <input id="contactName" type="text" placeholder="Enter your name" required>
+
+        <label for="contactEmail">Email address</label>
+        <input id="contactEmail" type="email" placeholder="you@example.com" required>
+
+        <label for="contactSubject">Subject</label>
+        <input id="contactSubject" type="text" placeholder="How can we help?" required>
+
+        <label for="contactMessage">Message</label>
+        <textarea id="contactMessage" rows="4" placeholder="Write your message..." required></textarea>
+
+        <button class="primary-btn" type="submit">Send message →</button>
+        <small class="form-note">Demo contact form. Message delivery requires backend integration.</small>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <div class="footer-main section-container">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+          <span class="brand-icon">✳</span>
+          Weather<span>Now</span>
+        </a>
+        <p>Understand the sky. Own your day.<br>Weather information for smarter decisions.</p>
+      </div>
+
+      <div class="footer-links">
+        <strong>Explore</strong>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About us</a>
+      </div>
+
+      <div class="footer-links">
+        <strong>Platform</strong>
+        <a href="#how-it-works">How it works</a>
+        <button id="footerLogin">Login</button>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <strong>Project</strong>
+        <span>Weather intelligence</span>
+        <span>Weather exploration</span>
+        <span>Modern web experience</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom section-container">
+      <span>© <span id="footerYear"></span> WeatherNow. All rights reserved.</span>
+      <span>Designed for a smarter weather experience ✦</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- AUTHENTICATION MODAL -->
+
+<div id="authModal" class="modal hidden">
+  <div class="modal-backdrop" id="closeAuthBackdrop"></div>
+
+  <div class="auth-card">
+    <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
+
+    <div class="auth-logo">✳</div>
+    <span class="eyebrow">YOUR PERSONAL WEATHER PLATFORM</span>
+    <h2 id="authHeading">Welcome back.</h2>
+    <p id="authDescription">Login to explore WeatherNow.</p>
+
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required>
+
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+      <button class="primary-btn auth-submit" type="submit">Login to WeatherNow →</button>
+    </form>
+
+    <form id="signupForm" class="hidden">
+      <label for="signupName">Full name</label>
+      <input id="signupName" type="text" placeholder="Enter your name" required>
+
+      <label for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" placeholder="you@example.com" required>
+
+      <label for="signupPassword">Password</label>
+      <input id="signupPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+      <button class="primary-btn auth-submit" type="submit">Create account →</button>
+    </form>
+
+    <div class="auth-switch">
+      <span id="authSwitchText">New to WeatherNow?</span>
+      <button id="authSwitch" type="button">Create account</button>
+    </div>
+
+    <p class="auth-note">Secure account authentication requires a backend.</p>
+  </div>
+</div>
+
+<!-- DASHBOARD APPLICATION -->
+
+<div id="appScreen" class="app hidden">
+
+  <aside class="sidebar">
+    <button class="brand home-button">
+      <span class="brand-icon">✳</span>
+      Weather<span>Now</span>
+    </button>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="weather"><span>☀</span> Weather</button>
+      <button class="nav-link" data-page="locations"><span>⌖</span> Locations</button>
+      <button class="nav-link" data-page="forecast"><span>▤</span> Forecast</button>
+      <button class="nav-link" data-page="analytics"><span>▥</span> Analytics</button>
+    </nav>
+
+    <div class="nav-label">PREFERENCES</div>
+
+    <nav class="navigation">
+      <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-promo">
+        <span>✦</span>
+        <strong>Plan your day smarter.</strong>
+        <p>Stay ahead of changing weather conditions.</p>
+      </div>
+      <div class="sidebar-profile">
+        <div class="avatar" id="profileAvatar">W</div>
+        <div><strong id="profileName">Explorer</strong><small id="profileEmail">Guest</small></div>
+      </div>
+      <button id="logoutBtn" class="logout-btn">↗ Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="pageTitle">Dashboard</strong></div>
+      <div class="top-actions">
+        <form class="search-box" id="globalSearch">
+          <span>⌕</span>
+          <input id="globalCity" type="text" placeholder="Search any city..." aria-label="Search city">
+          <button type="submit">↵</button>
+        </form>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">YOUR WEATHER OVERVIEW</span>
+            <h1>Good day, <span id="welcomeName">Explorer.</span></h1>
+            <p>Your personal overview of the world outside.</p>
+          </div>
+          <div class="date-box">
+            <span>◷</span>
+            <div><strong id="todayDate"></strong><small>Daily briefing</small></div>
+          </div>
+        </div>
+
+        <div class="welcome-banner">
+          <div>
+            <span class="banner-label">WEATHER AT A GLANCE</span>
+            <h2>Understand the sky.<br><span>Own your day.</span></h2>
+            <p>Explore weather conditions and make smarter daily decisions.</p>
+            <button class="primary-btn" data-go="weather">Explore weather →</button>
+          </div>
+          <div class="banner-art"><div class="banner-sun"></div><div class="banner-cloud">☁</div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">QUICK OVERVIEW</span><h2>Weather snapshot</h2></div><span class="demo-label">SAMPLE DATA</span></div>
+
+        <div class="snapshot-grid">
+          <article class="snapshot-card blue-card"><span>🌡️</span><small>Temperature</small><strong>28°C</strong><p>Partly cloudy</p></article>
+          <article class="snapshot-card mint-card"><span>💧</span><small>Humidity</small><strong>64%</strong><p>Comfortable level</p></article>
+          <article class="snapshot-card lavender-card"><span>🌬️</span><small>Wind speed</small><strong>12 km/h</strong><p>Gentle breeze</p></article>
+          <article class="snapshot-card peach-card"><span>☀️</span><small>UV index</small><strong>4</strong><p>Moderate</p></article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR WEATHER</span><h2>Quick access</h2></div></div>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-go="weather"><span>🌤️</span><strong>Current Weather</strong><small>Explore conditions</small></button>
+          <button class="quick-card" data-go="locations"><span>📍</span><strong>Locations</strong><small>Explore cities</small></button>
+          <button class="quick-card" data-go="forecast"><span>📅</span><strong>Forecast</strong><small>Plan ahead</small></button>
+          <button class="quick-card" data-go="analytics"><span>📊</span><strong>Analytics</strong><small>Explore patterns</small></button>
+        </div>
+      </section>
+
+      <!-- WEATHER -->
+
+      <section class="page" id="page-weather">
+        <div class="page-heading"><div><span class="eyebrow">LIVE CONDITIONS</span><h1>Weather <span>Explorer</span></h1><p>Explore weather conditions for your selected location.</p></div></div>
+
+        <div class="current-weather">
+          <div>
+            <span class="banner-label">CURRENT LOCATION</span>
+            <h2 id="weatherCity">Pune, India</h2>
+            <div class="current-temp">28<span>°C</span></div>
+            <h2>Partly Cloudy</h2>
+            <p>Sample weather preview · API integration pending</p>
+          </div>
+          <div class="current-art">🌤️</div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">WEATHER PARAMETERS</span><h2>Today's conditions</h2></div><span class="demo-label">SAMPLE DATA</span></div>
+
+        <div class="parameter-grid">
+          <article class="parameter-card"><span>💧</span><small>Humidity</small><strong>64%</strong><div class="meter"><i style="width:64%"></i></div></article>
+          <article class="parameter-card"><span>🌬️</span><small>Wind speed</small><strong>12 km/h</strong><div class="meter"><i style="width:38%"></i></div></article>
+          <article class="parameter-card"><span>☀️</span><small>UV Index</small><strong>4 - Moderate</strong><div class="meter"><i style="width:40%"></i></div></article>
+          <article class="parameter-card"><span>🌡️</span><small>Feels like</small><strong>30°C</strong></article>
+          <article class="parameter-card"><span>👁️</span><small>Visibility</small><strong>8 km</strong></article>
+          <article class="parameter-card"><span>🌫️</span><small>Air pressure</small><strong>1013 hPa</strong></article>
+        </div>
+        <div class="info-note">Weather figures shown here are illustrative sample values, not live observations.</div>
+      </section>
+
+      <!-- LOCATIONS -->
+
+      <section class="page" id="page-locations">
+        <div class="page-heading"><div><span class="eyebrow">GLOBAL EXPLORATION</span><h1>Your <span>Locations</span></h1><p>Organize cities you want to explore.</p></div></div>
+
+        <form class="location-search" id="locationForm">
+          <span>⌕</span>
+          <input id="locationInput" type="text" placeholder="Enter a city name..." required>
+          <button class="primary-btn" type="submit">+ Add location</button>
+        </form>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Saved locations</h2></div><span class="demo-label" id="locationCount">1 LOCATION</span></div>
+
+        <div class="locations-grid" id="locationsGrid">
+          <article class="location-card">
+            <div class="location-top"><span>📍</span><span class="demo-label">DEFAULT</span></div>
+            <h3>Pune</h3><small>Maharashtra, India</small>
+            <div class="location-weather"><span>🌤️</span><strong>28°</strong></div>
+            <p>Partly cloudy · Sample data</p>
+            <button class="text-btn" data-city="Pune">View weather →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- FORECAST -->
+
+      <section class="page" id="page-forecast">
+        <div class="page-heading"><div><span class="eyebrow">WEATHER PREDICTIONS</span><h1>Weather <span>Forecast</span></h1><p>Explore an illustrative hourly and weekly forecast.</p></div></div>
+
+        <div class="panel">
+          <span class="eyebrow">HOURLY FORECAST</span>
+          <div class="hourly-grid">
+            <div><small>09 AM</small><span>☀️</span><strong>25°</strong></div>
+            <div><small>12 PM</small><span>🌤️</span><strong>28°</strong></div>
+            <div><small>03 PM</small><span>⛅</span><strong>29°</strong></div>
+            <div><small>06 PM</small><span>🌥️</span><strong>26°</strong></div>
+            <div><small>09 PM</small><span>🌙</span><strong>23°</strong></div>
+            <div><small>12 AM</small><span>🌙</span><strong>21°</strong></div>
+          </div>
+        </div>
+
+        <div class="panel weekly-panel">
+          <span class="eyebrow">7-DAY FORECAST</span>
+          <div class="weekly-list">
+            <div><strong>Monday</strong><span>☀️ Sunny</span><span>32° / 23°</span><strong>↗</strong></div>
+            <div><strong>Tuesday</strong><span>🌤️ Partly cloudy</span><span>30° / 22°</span><strong>↗</strong></div>
+            <div><strong>Wednesday</strong><span>⛅ Cloudy</span><span>28° / 21°</span><strong>↗</strong></div>
+            <div><strong>Thursday</strong><span>🌧️ Rain</span><span>27° / 20°</span><strong>↘</strong></div>
+            <div><strong>Friday</strong><span>🌤️ Partly cloudy</span><span>29° / 22°</span><strong>↗</strong></div>
+            <div><strong>Saturday</strong><span>☀️ Sunny</span><span>31° / 23°</span><strong>↗</strong></div>
+            <div><strong>Sunday</strong><span>⛅ Cloudy</span><span>28° / 21°</span><strong>↗</strong></div>
+          </div>
+        </div>
+        <div class="info-note">Forecast information above is sample content. Connect a weather API for actual forecasts.</div>
+      </section>
+
+      <!-- ANALYTICS -->
+
+      <section class="page" id="page-analytics">
+        <div class="page-heading"><div><span class="eyebrow">WEATHER DATA INSIGHTS</span><h1>Weather <span>Analytics</span></h1><p>Explore sample weather patterns and measurements.</p></div></div>
+
+        <div class="snapshot-grid">
+          <article class="snapshot-card blue-card"><span>🌡️</span><small>Average temperature</small><strong>27°C</strong><p>Sample summary</p></article>
+          <article class="snapshot-card mint-card"><span>💧</span><small>Average humidity</small><strong>62%</strong><p>Sample summary</p></article>
+          <article class="snapshot-card lavender-card"><span>🌬️</span><small>Average wind</small><strong>14 km/h</strong><p>Sample summary</p></article>
+          <article class="snapshot-card peach-card"><span>☀️</span><small>UV index</small><strong>4</strong><p>Sample summary</p></article>
+        </div>
+
+        <div class="panel analytics-panel">
+          <span class="eyebrow">TEMPERATURE OVERVIEW</span>
+          <h2>Weekly temperature pattern</h2>
+          <div class="bar-chart">
+            <div><span style="height:65%"></span><small>Mon</small></div>
+            <div><span style="height:80%"></span><small>Tue</small></div>
+            <div><span style="height:55%"></span><small>Wed</small></div>
+            <div><span style="height:70%"></span><small>Thu</small></div>
+            <div><span style="height:90%"></span><small>Fri</small></div>
+            <div><span style="height:75%"></span><small>Sat</small></div>
+            <div><span style="height:60%"></span><small>Sun</small></div>
+          </div>
+        </div>
+        <div class="info-note">Illustrative analytics only. Real analytics require collected weather data.</div>
+      </section>
+
+      <!-- SETTINGS -->
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><span class="eyebrow">PERSONALIZATION</span><h1>Account <span>Settings</span></h1><p>Manage your WeatherNow experience.</p></div></div>
+
+        <div class="panel settings-panel">
+          <div class="settings-heading"><span>👤</span><div><strong>Profile information</strong><small>Your account details</small></div></div>
+          <div class="setting-row"><div><strong>Account name</strong><small id="settingsName">Explorer</small></div></div>
+          <div class="setting-row"><div><strong>Email address</strong><small id="settingsEmail">Guest</small></div></div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="settings-heading"><span>🎨</span><div><strong>Appearance</strong><small>Customize your interface</small></div></div>
+          <div class="setting-row">
+            <div><strong>Dark mode</strong><small>Switch between light and dark themes</small></div>
+            <button class="switch" id="settingsTheme" aria-checked="false" role="switch"><span></span></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Temperature unit</strong><small>Select your preferred unit</small></div>
+            <select id="unitSelect"><option value="C">Celsius °C</option><option value="F">Fahrenheit °F</option></select>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <strong>Weather<span>Now</span></strong>
+        <span>Weather intelligence · Designed for everyday exploration</span>
+        <span>© <span id="dashboardYear"></span> WeatherNow</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
