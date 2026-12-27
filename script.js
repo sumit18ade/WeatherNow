@@ -15,334 +15,180 @@ document.addEventListener("DOMContentLoaded", () => {
   let toastTimer;
   let currentUnit = "C";
 
-  // =====================================
-  // TASK 2: SAMPLE WEATHER DATA
-  // =====================================
 
-  const today = new Date();
+  // TASK 3: OPEN-METEO LIVE WEATHER
+  const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
+  const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
+  const UNIT_KEY = "weathernow-unit";
+  let weatherData = null;
+  let requestNumber = 0;
+  let currentController = null;
+  try { currentUnit = localStorage.getItem(UNIT_KEY) === "F" ? "F" : "C"; } catch (_) {}
 
-  function getDateOffset(offset) {
-    const date = new Date(today);
-    date.setDate(today.getDate() + offset);
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  }
-
-  const sampleWeather = {
-    current: {
-      city: "Pune",
-      temperature: 28,
-      condition: "Partly Cloudy",
-      feelsLike: 30,
-      humidity: 65,
-      wind: 12,
-      uv: 5,
-      visibility: 10,
-      pressure: 1013
-    },
-
-    daily: [
-      {
-        date: getDateOffset(0),
-        condition: "Sunny",
-        max: 31,
-        min: 22
-      },
-      {
-        date: getDateOffset(1),
-        condition: "Cloudy",
-        max: 29,
-        min: 21
-      },
-      {
-        date: getDateOffset(2),
-        condition: "Rainy",
-        max: 26,
-        min: 20
-      },
-      {
-        date: getDateOffset(3),
-        condition: "Sunny",
-        max: 32,
-        min: 23
-      },
-      {
-        date: getDateOffset(4),
-        condition: "Partly Cloudy",
-        max: 30,
-        min: 22
-      },
-      {
-        date: getDateOffset(5),
-        condition: "Rainy",
-        max: 27,
-        min: 21
-      },
-      {
-        date: getDateOffset(6),
-        condition: "Sunny",
-        max: 33,
-        min: 24
-      }
-    ]
+  const codes = {
+    0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],
+    45:["Fog","🌫️"],48:["Freezing fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌧️"],
+    56:["Freezing drizzle","🌧️"],57:["Heavy freezing drizzle","🌧️"],61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],
+    66:["Freezing rain","🌧️"],67:["Heavy freezing rain","🌧️"],71:["Light snow","🌨️"],73:["Snow","❄️"],75:["Heavy snow","❄️"],77:["Snow grains","❄️"],
+    80:["Light rain showers","🌦️"],81:["Rain showers","🌧️"],82:["Heavy showers","🌧️"],85:["Snow showers","🌨️"],86:["Heavy snow showers","❄️"],
+    95:["Thunderstorm","⛈️"],96:["Thunderstorm with hail","⛈️"],99:["Severe thunderstorm with hail","⛈️"]
   };
-
-  // =====================================
-  // TEMPERATURE CONVERSION
-  // =====================================
-
-  function toFahrenheit(celsius) {
-    return Math.round((celsius * 9 / 5) + 32);
+  function condition(code) { return codes[code] || ["Unknown conditions","🌤️"]; }
+  function getWeatherEmoji(code) { return condition(code)[1]; }
+  function toFahrenheit(c) { return c * 9 / 5 + 32; }
+  function formatTemperature(c) {
+    if (!Number.isFinite(c)) return "--";
+    return `${Math.round(currentUnit === "F" ? toFahrenheit(c) : c)}°${currentUnit}`;
   }
+  function numberText(n, suffix="") { return Number.isFinite(n) ? `${Math.round(n)}${suffix}` : "--"; }
+  function average(arr) { const valid=arr.filter(Number.isFinite); return valid.length ? valid.reduce((a,b)=>a+b,0)/valid.length : null; }
 
-  function formatTemperature(celsius) {
-    const temperature =
-      currentUnit === "F"
-        ? toFahrenheit(celsius)
-        : Math.round(celsius);
-
-    return `${temperature}°`;
+  async function getCoordinates(city, signal) {
+    const url = new URL(GEO_URL);
+    url.search = new URLSearchParams({name:city,count:"1",language:"en",format:"json"});
+    const response = await fetch(url,{signal});
+    if (!response.ok) throw new Error("Geocoding service unavailable");
+    const data = await response.json();
+    console.log("Geocoding:",data);
+    return data;
   }
-
-  // =====================================
-  // WEATHER EMOJI
-  // =====================================
-
-  function getWeatherEmoji(condition) {
-    const weather = condition.toLowerCase();
-
-    if (weather.includes("sun")) return "☀️";
-    if (weather.includes("cloud")) return "☁️";
-    if (weather.includes("rain")) return "🌧️";
-    if (weather.includes("storm")) return "⛈️";
-    if (weather.includes("snow")) return "❄️";
-    if (weather.includes("wind")) return "💨";
-    if (weather.includes("fog")) return "🌫️";
-
-    return "🌤️";
+  async function getWeather(lat, lon, signal) {
+    const url = new URL(WEATHER_URL);
+    url.search = new URLSearchParams({
+      latitude:lat,longitude:lon,timezone:"auto",forecast_days:"7",wind_speed_unit:"kmh",
+      current:"temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,pressure_msl",
+      daily:"weather_code,temperature_2m_max,temperature_2m_min,uv_index_max",
+      hourly:"temperature_2m,weather_code,visibility"
+    });
+    const response = await fetch(url,{signal});
+    if (!response.ok) throw new Error("Weather service unavailable");
+    const data = await response.json();
+    console.log("Forecast:",data);
+    if (!data.current || !data.daily || !data.hourly) throw new Error("Incomplete weather response");
+    return data;
   }
-
-  // =====================================
-  // TASK 2: RENDER CURRENT WEATHER
-  // =====================================
-
+  function mapWeather(location, raw) {
+    const cur=raw.current, d=raw.daily, hourly=raw.hourly;
+    const start=hourly.time.findIndex(t=>t>=cur.time);
+    const idx=start<0?0:start;
+    return {
+      current:{
+        city:[location.name,location.admin1,location.country].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join(", "),
+        temperature:cur.temperature_2m,feelsLike:cur.apparent_temperature,code:cur.weather_code,
+        humidity:cur.relative_humidity_2m,wind:cur.wind_speed_10m,pressure:cur.pressure_msl,
+        uv:d.uv_index_max?.[0],visibility:hourly.visibility?.[idx]/1000
+      },
+      daily:d.time.map((date,i)=>({date,code:d.weather_code[i],max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],uv:d.uv_index_max?.[i]})),
+      hourly:hourly.time.slice(idx,idx+6).map((time,i)=>({time,code:hourly.weather_code[idx+i],temperature:hourly.temperature_2m[idx+i]}))
+    };
+  }
+  function setStatus(message, kind="info") {
+    const el=$("weatherStatus"); if(!el)return;
+    el.textContent=message; el.dataset.kind=kind;
+  }
+  function clearWeather() {
+    weatherData=null;
+    const temp=document.querySelector(".current-temp");
+    if(temp)temp.textContent="--";
+    const city=$("weatherCity"); if(city)city.textContent="Weather unavailable";
+    const card=document.querySelector(".current-weather");
+    if(card){card.querySelector(".current-art").textContent="🌤️";card.querySelector("p").textContent="Search a city to try again.";card.querySelectorAll("h2")[1].textContent="--";}
+    document.querySelectorAll(".parameter-card strong,.snapshot-card strong").forEach(x=>x.textContent="--");
+    document.querySelectorAll(".hourly-grid,.weekly-list").forEach(x=>x.replaceChildren());
+  }
+  async function loadWeather(city, coordinates=null) {
+    const request=++requestNumber;
+    currentController?.abort();
+    currentController=new AbortController();
+    const signal=currentController.signal;
+    const button=$("globalSearch")?.querySelector('button[type="submit"]');
+    if(button)button.disabled=true;
+    setStatus(`Loading live weather for ${city}...`,"loading");
+    clearWeather();
+    try {
+      let location=coordinates;
+      if(!location){
+        const geo=await getCoordinates(city,signal);
+        if(!geo.results?.length){
+          setStatus(`City not found: ${city}. Please check the spelling and try again.`,"error");
+          return;
+        }
+        location=geo.results[0];
+      }
+      const raw=await getWeather(location.latitude,location.longitude,signal);
+      if(request!==requestNumber)return;
+      weatherData=mapWeather(location,raw);
+      renderWeather();
+      setStatus(`Live weather loaded for ${weatherData.current.city}.`,"success");
+    } catch(error) {
+      if(error.name==="AbortError" || request!==requestNumber)return;
+      console.error(error);
+      setStatus("Unable to load weather. Please check your internet connection or try again later.","error");
+    } finally {
+      if(request===requestNumber && button)button.disabled=false;
+    }
+  }
   function renderCurrent(data) {
-    const cityElement = $("weatherCity");
-    const temperatureElement =
-      document.querySelector(".current-temp");
-    const iconElement =
-      document.querySelector(".current-art");
-
-    if (cityElement) {
-      cityElement.textContent = data.city;
-    }
-
-    if (temperatureElement) {
-      temperatureElement.textContent =
-        formatTemperature(data.temperature);
-
-      const unit = document.createElement("span");
-      unit.textContent = currentUnit === "C" ? "C" : "F";
-
-      temperatureElement.appendChild(unit);
-    }
-
-    if (iconElement) {
-      iconElement.textContent =
-        getWeatherEmoji(data.condition);
-    }
-
-    const weatherCard =
-      document.querySelector(".current-weather");
-
-    if (weatherCard) {
-      const conditionElement =
-        weatherCard.querySelector("p");
-
-      if (conditionElement) {
-        conditionElement.textContent =
-          `${data.condition} · Feels like ${formatTemperature(data.feelsLike)}${currentUnit}`;
-      }
-    }
-
-    // Update optional weather parameter cards.
-    document.querySelectorAll(".parameter-card").forEach(card => {
-      const label = card.querySelector("small");
-      const value = card.querySelector("strong");
-
-      if (!label || !value) return;
-
-      const labelText = label.textContent.toLowerCase();
-
-      if (labelText.includes("feels")) {
-        value.textContent =
-          `${formatTemperature(data.feelsLike)}${currentUnit}`;
-      }
-
-      if (labelText.includes("humidity")) {
-        value.textContent = `${data.humidity}%`;
-      }
-
-      if (labelText.includes("wind")) {
-        value.textContent = `${data.wind} km/h`;
-      }
-
-      if (labelText.includes("uv")) {
-        value.textContent = data.uv;
-      }
-
-      if (labelText.includes("visibility")) {
-        value.textContent = `${data.visibility} km`;
-      }
-
-      if (labelText.includes("pressure")) {
-        value.textContent = `${data.pressure} hPa`;
-      }
-    });
+    $("weatherCity").textContent=data.city;
+    const temp=document.querySelector(".current-temp");
+    temp.textContent="";
+    temp.append(document.createTextNode(formatTemperature(data.temperature).replace(/[CF]$/,"")));
+    const unit=document.createElement("span");unit.textContent=currentUnit;temp.append(unit);
+    const card=document.querySelector(".current-weather");
+    card.querySelector(".current-art").textContent=getWeatherEmoji(data.code);
+    card.querySelectorAll("h2")[1].textContent=condition(data.code)[0];
+    card.querySelector("p").textContent=`Feels like ${formatTemperature(data.feelsLike)} · Live Open-Meteo data`;
+    const values=[numberText(data.humidity,"%"),numberText(data.wind," km/h"),numberText(data.uv),formatTemperature(data.feelsLike),numberText(data.visibility," km"),numberText(data.pressure," hPa")];
+    document.querySelectorAll(".parameter-card").forEach((el,i)=>{el.querySelector("strong").textContent=values[i];const meter=el.querySelector(".meter i");if(meter)meter.style.width=Number.isFinite([data.humidity,data.wind,data.uv][i])?`${Math.min(100,[data.humidity,data.wind,data.uv][i]*(i===0?1:i===1?3:10))}%`:"0%";});
+    const snapshot=[formatTemperature(data.temperature),numberText(data.humidity,"%"),numberText(data.wind," km/h"),numberText(data.uv)];
+    document.querySelectorAll("#page-dashboard .snapshot-card").forEach((el,i)=>{el.querySelector("strong").textContent=snapshot[i];el.querySelector("p").textContent=i===0?condition(data.code)[0]:data.city;});
   }
-
-  // =====================================
-  // TASK 2: RENDER 7-DAY FORECAST
-  // =====================================
-
   function renderForecast(days) {
-    const forecastContainer =
-      document.querySelector(".weekly-list");
-
-    if (!forecastContainer) return;
-
-    // Remove old hardcoded forecast rows.
-    forecastContainer.replaceChildren();
-
-    days.forEach(day => {
-      const date = new Date(day.date + "T12:00:00");
-
-      const dayName = date.toLocaleDateString("en-IN", {
-        weekday: "short"
-      });
-
-      const row = document.createElement("div");
-
-      const dayElement = document.createElement("span");
-      dayElement.textContent = dayName;
-
-      const conditionElement = document.createElement("span");
-      conditionElement.textContent =
-        `${getWeatherEmoji(day.condition)} ${day.condition}`;
-
-      const maxElement = document.createElement("span");
-      maxElement.textContent =
-        formatTemperature(day.max) + currentUnit;
-
-      const minElement = document.createElement("strong");
-      minElement.textContent =
-        formatTemperature(day.min) + currentUnit;
-
-      row.append(
-        dayElement,
-        conditionElement,
-        maxElement,
-        minElement
-      );
-
-      forecastContainer.appendChild(row);
+    const container=document.querySelector(".weekly-list");
+    container.replaceChildren();
+    days.forEach(day=>{
+      const row=document.createElement("div");
+      const name=document.createElement("strong");name.textContent=new Date(day.date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long"});
+      const desc=document.createElement("span");desc.textContent=`${getWeatherEmoji(day.code)} ${condition(day.code)[0]}`;
+      const high=document.createElement("span");high.textContent=formatTemperature(day.max);
+      const low=document.createElement("strong");low.textContent=formatTemperature(day.min);
+      row.append(name,desc,high,low);container.append(row);
     });
   }
-
-  // =====================================
-  // TASK 2: RENDER ALL WEATHER DATA
-  // =====================================
-
+  function renderHourly(hours) {
+    const container=document.querySelector(".hourly-grid");container.replaceChildren();
+    hours.forEach(hour=>{
+      const card=document.createElement("div");
+      const time=document.createElement("small");time.textContent=new Date(hour.time).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+      const icon=document.createElement("span");icon.textContent=getWeatherEmoji(hour.code);
+      const temp=document.createElement("strong");temp.textContent=formatTemperature(hour.temperature);
+      card.append(time,icon,temp);container.append(card);
+    });
+  }
   function renderWeather() {
-    renderCurrent(sampleWeather.current);
-    renderForecast(sampleWeather.daily);
+    if(!weatherData)return;
+    renderCurrent(weatherData.current);renderForecast(weatherData.daily);renderHourly(weatherData.hourly);
   }
-
-  // =====================================
-  // TASK 2: CELSIUS / FAHRENHEIT TOGGLE
-  // =====================================
-
   function setTemperatureUnit(unit) {
-    if (unit !== "C" && unit !== "F") return;
-
-    currentUnit = unit;
-
-    const unitSelect = $("unitSelect");
-
-    if (unitSelect) {
-      unitSelect.value = unit;
-    }
-
-    document.querySelectorAll("[data-weather-unit]").forEach(button => {
-      const active = button.dataset.weatherUnit === unit;
-
-      button.classList.toggle("primary-btn", active);
-      button.classList.toggle("secondary-btn", !active);
-      button.setAttribute("aria-pressed", String(active));
+    if(!["C","F"].includes(unit))return;
+    currentUnit=unit;
+    try{localStorage.setItem(UNIT_KEY,unit);}catch(_){}
+    if($("unitSelect"))$("unitSelect").value=unit;
+    document.querySelectorAll("[data-weather-unit]").forEach(button=>{
+      const active=button.dataset.weatherUnit===unit;
+      button.classList.toggle("primary-btn",active);button.classList.toggle("secondary-btn",!active);
+      button.setAttribute("aria-pressed",String(active));
     });
-
     renderWeather();
   }
-
   function createUnitToggle() {
-    const temperatureElement =
-      document.querySelector(".current-temp");
-
-    if (!temperatureElement) return;
-
-    if ($("weatherUnitToggle")) return;
-
-    const toggle = document.createElement("div");
-    toggle.id = "weatherUnitToggle";
-    toggle.className = "weather-unit-toggle";
-
-    ["C", "F"].forEach(unit => {
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.dataset.weatherUnit = unit;
-      button.textContent = unit === "C" ? "°C" : "°F";
-      button.className =
-        unit === currentUnit ? "primary-btn" : "secondary-btn";
-
-      button.setAttribute(
-        "aria-label",
-        unit === "C" ? "Show Celsius" : "Show Fahrenheit"
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(unit === currentUnit)
-      );
-
-      button.addEventListener("click", () => {
-        setTemperatureUnit(unit);
-      });
-
-      toggle.appendChild(button);
-    });
-
-    temperatureElement.insertAdjacentElement(
-      "afterend",
-      toggle
-    );
+    const temp=document.querySelector(".current-temp");if(!temp)return;
+    const toggle=document.createElement("div");toggle.id="weatherUnitToggle";toggle.className="weather-unit-toggle";
+    ["C","F"].forEach(unit=>{const button=document.createElement("button");button.type="button";button.dataset.weatherUnit=unit;button.textContent="°"+unit;button.addEventListener("click",()=>setTemperatureUnit(unit));toggle.append(button);});
+    temp.insertAdjacentElement("afterend",toggle);setTemperatureUnit(currentUnit);
+    $("unitSelect")?.addEventListener("change",e=>setTemperatureUnit(e.target.value));
   }
-
-  // Initial weather rendering.
-  renderWeather();
   createUnitToggle();
-
-  if ($("unitSelect")) {
-    $("unitSelect").value = currentUnit;
-
-    $("unitSelect").addEventListener("change", event => {
-      setTemperatureUnit(event.target.value);
-    });
-  }
 
   // =====================================
   // NOTIFICATIONS
@@ -747,33 +593,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateDates();
 
-  // =====================================
-  // TASK 2: GLOBAL CITY SEARCH
-  // =====================================
 
-  $("globalSearch").addEventListener("submit", event => {
+  // TASK 3: GLOBAL CITY SEARCH
+  $("globalSearch").addEventListener("submit", event=>{
     event.preventDefault();
-
-    const city = $("globalCity").value.trim();
-
-    if (!city) {
-      notify("Please enter a city name.");
-      return;
-    }
-
-    // Update sample data city.
-    sampleWeather.current.city = city;
-
-    // Re-render weather using the updated city.
-    renderWeather();
-
-    $("globalCity").value = "";
-
+    const city=$("globalCity").value.trim();
     navigateTo("weather");
-
-    notify(
-      `${city} selected. Showing sample weather data.`
-    );
+    if(!city){setStatus("Please enter a city name.","error");return;}
+    loadWeather(city);
   });
 
   // =====================================
@@ -843,19 +670,13 @@ document.addEventListener("DOMContentLoaded", () => {
     weather.append(icon, temp);
 
     const description = document.createElement("p");
-    description.textContent = "Live weather data not connected";
+    description.textContent = "Select View weather for live data";
 
     const view = document.createElement("button");
     view.className = "text-btn";
     view.textContent = "View weather →";
 
-    view.addEventListener("click", () => {
-      sampleWeather.current.city = city;
-      renderWeather();
-
-      navigateTo("weather");
-      notify("Showing sample weather data.");
-    });
+    view.addEventListener("click", () => { navigateTo("weather"); loadWeather(city); });
 
     card.append(top, title, country, weather, description, view);
 
@@ -868,14 +689,7 @@ document.addEventListener("DOMContentLoaded", () => {
     notify(city + " added successfully.");
   });
 
-  document.querySelectorAll("[data-city]").forEach(button => {
-    button.addEventListener("click", () => {
-      sampleWeather.current.city = button.dataset.city;
-      renderWeather();
-
-      navigateTo("weather");
-    });
-  });
+  document.querySelectorAll("[data-city]").forEach(button => { button.addEventListener("click", () => { navigateTo("weather"); loadWeather(button.dataset.city); }); });
 
   // =====================================
   // CONTACT FORM
@@ -905,7 +719,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateLocationCount();
 
-  renderWeather();
+  loadWeather("Pune");
 
   console.log("WeatherNow application initialized successfully.");
 });

@@ -440,7 +440,7 @@
     <header class="topbar">
       <div class="breadcrumb">Workspace <span>/</span> <strong id="pageTitle">Dashboard</strong></div>
       <div class="top-actions">
-        <form class="search-box" id="globalSearch">
+        <form class="search-box" id="globalSearch" novalidate>
           <span>⌕</span>
           <input id="globalCity" type="text" placeholder="Search any city..." aria-label="Search city">
           <button type="submit">↵</button>
@@ -448,7 +448,7 @@
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
       </div>
     </header>
-
+    <div id="weatherStatus" class="weather-status" role="status" aria-live="polite">Loading live weather...</div>
     <main class="content">
 
       <!-- DASHBOARD -->
@@ -476,13 +476,13 @@
           <div class="banner-art"><div class="banner-sun"></div><div class="banner-cloud">☁</div></div>
         </div>
 
-        <div class="section-heading"><div><span class="eyebrow">QUICK OVERVIEW</span><h2>Weather snapshot</h2></div><span class="demo-label">SAMPLE DATA</span></div>
+        <div class="section-heading"><div><span class="eyebrow">QUICK OVERVIEW</span><h2>Weather snapshot</h2></div><span class="demo-label">LIVE DATA</span></div>
 
         <div class="snapshot-grid">
-          <article class="snapshot-card blue-card"><span>🌡️</span><small>Temperature</small><strong>28°C</strong><p>Partly cloudy</p></article>
-          <article class="snapshot-card mint-card"><span>💧</span><small>Humidity</small><strong>64%</strong><p>Comfortable level</p></article>
-          <article class="snapshot-card lavender-card"><span>🌬️</span><small>Wind speed</small><strong>12 km/h</strong><p>Gentle breeze</p></article>
-          <article class="snapshot-card peach-card"><span>☀️</span><small>UV index</small><strong>4</strong><p>Moderate</p></article>
+          <article class="snapshot-card blue-card"><span>🌡️</span><small>Temperature</small><strong>--</strong><p>Awaiting live data</p></article>
+          <article class="snapshot-card mint-card"><span>💧</span><small>Humidity</small><strong>--</strong><p>Awaiting live data</p></article>
+          <article class="snapshot-card lavender-card"><span>🌬️</span><small>Wind speed</small><strong>--</strong><p>Awaiting live data</p></article>
+          <article class="snapshot-card peach-card"><span>☀️</span><small>UV index</small><strong>--</strong><p>Awaiting live data</p></article>
         </div>
 
         <div class="section-heading"><div><span class="eyebrow">EXPLORE YOUR WEATHER</span><h2>Quick access</h2></div></div>
@@ -504,24 +504,24 @@
           <div>
             <span class="banner-label">CURRENT LOCATION</span>
             <h2 id="weatherCity">Pune, India</h2>
-            <div class="current-temp">28<span>°C</span></div>
-            <h2>Partly Cloudy</h2>
-            <p>Sample weather preview · API integration pending</p>
+            <div class="current-temp">--<span>°C</span></div>
+            <h2>--</h2>
+            <p>Loading live weather...</p>
           </div>
           <div class="current-art">🌤️</div>
         </div>
 
-        <div class="section-heading"><div><span class="eyebrow">WEATHER PARAMETERS</span><h2>Today's conditions</h2></div><span class="demo-label">SAMPLE DATA</span></div>
+        <div class="section-heading"><div><span class="eyebrow">WEATHER PARAMETERS</span><h2>Today's conditions</h2></div><span class="demo-label">LIVE DATA</span></div>
 
         <div class="parameter-grid">
-          <article class="parameter-card"><span>💧</span><small>Humidity</small><strong>64%</strong><div class="meter"><i style="width:64%"></i></div></article>
-          <article class="parameter-card"><span>🌬️</span><small>Wind speed</small><strong>12 km/h</strong><div class="meter"><i style="width:38%"></i></div></article>
-          <article class="parameter-card"><span>☀️</span><small>UV Index</small><strong>4 - Moderate</strong><div class="meter"><i style="width:40%"></i></div></article>
-          <article class="parameter-card"><span>🌡️</span><small>Feels like</small><strong>30°C</strong></article>
-          <article class="parameter-card"><span>👁️</span><small>Visibility</small><strong>8 km</strong></article>
-          <article class="parameter-card"><span>🌫️</span><small>Air pressure</small><strong>1013 hPa</strong></article>
+          <article class="parameter-card"><span>💧</span><small>Humidity</small><strong>--</strong><div class="meter"><i style="width:64%"></i></div></article>
+          <article class="parameter-card"><span>🌬️</span><small>Wind speed</small><strong>--</strong><div class="meter"><i style="width:38%"></i></div></article>
+          <article class="parameter-card"><span>☀️</span><small>UV Index</small><strong>--</strong><div class="meter"><i style="width:40%"></i></div></article>
+          <article class="parameter-card"><span>🌡️</span><small>Feels like</small><strong>--</strong></article>
+          <article class="parameter-card"><span>👁️</span><small>Visibility</small><strong>--</strong></article>
+          <article class="parameter-card"><span>🌫️</span><small>Air pressure</small><strong>--</strong></article>
         </div>
-        <div class="info-note">Weather figures shown here are illustrative sample values, not live observations.</div>
+        <div class="info-note">Live weather data provided by Open-Meteo.</div>
       </section>
 
       <!-- LOCATIONS -->
@@ -542,7 +542,7 @@
             <div class="location-top"><span>📍</span><span class="demo-label">DEFAULT</span></div>
             <h3>Pune</h3><small>Maharashtra, India</small>
             <div class="location-weather"><span>🌤️</span><strong>28°</strong></div>
-            <p>Partly cloudy · Sample data</p>
+            <p>Select View weather for live data</p>
             <button class="text-btn" data-city="Pune">View weather →</button>
           </article>
         </div>
@@ -551,33 +551,17 @@
       <!-- FORECAST -->
 
       <section class="page" id="page-forecast">
-        <div class="page-heading"><div><span class="eyebrow">WEATHER PREDICTIONS</span><h1>Weather <span>Forecast</span></h1><p>Explore an illustrative hourly and weekly forecast.</p></div></div>
+        <div class="page-heading"><div><span class="eyebrow">WEATHER PREDICTIONS</span><h1>Weather <span>Forecast</span></h1><p>Explore live hourly and 7-day forecasts.</p></div></div>
 
         <div class="panel">
           <span class="eyebrow">HOURLY FORECAST</span>
-          <div class="hourly-grid">
-            <div><small>09 AM</small><span>☀️</span><strong>25°</strong></div>
-            <div><small>12 PM</small><span>🌤️</span><strong>28°</strong></div>
-            <div><small>03 PM</small><span>⛅</span><strong>29°</strong></div>
-            <div><small>06 PM</small><span>🌥️</span><strong>26°</strong></div>
-            <div><small>09 PM</small><span>🌙</span><strong>23°</strong></div>
-            <div><small>12 AM</small><span>🌙</span><strong>21°</strong></div>
-          </div>
+          <div class="hourly-grid"></div>
         </div>
-
         <div class="panel weekly-panel">
           <span class="eyebrow">7-DAY FORECAST</span>
-          <div class="weekly-list">
-            <div><strong>Monday</strong><span>☀️ Sunny</span><span>32° / 23°</span><strong>↗</strong></div>
-            <div><strong>Tuesday</strong><span>🌤️ Partly cloudy</span><span>30° / 22°</span><strong>↗</strong></div>
-            <div><strong>Wednesday</strong><span>⛅ Cloudy</span><span>28° / 21°</span><strong>↗</strong></div>
-            <div><strong>Thursday</strong><span>🌧️ Rain</span><span>27° / 20°</span><strong>↘</strong></div>
-            <div><strong>Friday</strong><span>🌤️ Partly cloudy</span><span>29° / 22°</span><strong>↗</strong></div>
-            <div><strong>Saturday</strong><span>☀️ Sunny</span><span>31° / 23°</span><strong>↗</strong></div>
-            <div><strong>Sunday</strong><span>⛅ Cloudy</span><span>28° / 21°</span><strong>↗</strong></div>
-          </div>
+          <div class="weekly-list"></div>
         </div>
-        <div class="info-note">Forecast information above is sample content. Connect a weather API for actual forecasts.</div>
+        <div class="info-note">Forecast data provided by Open-Meteo.</div>
       </section>
 
       <!-- ANALYTICS -->
