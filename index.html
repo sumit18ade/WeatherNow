@@ -443,7 +443,7 @@
         <form class="search-box" id="globalSearch" novalidate>
           <span>⌕</span>
           <input id="globalCity" type="text" placeholder="Search any city..." aria-label="Search city">
-          <button type="submit">↵</button>
+          <button type="submit" aria-label="Search weather">↵</button>
         </form>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
       </div>
@@ -503,13 +503,15 @@
         <div class="current-weather">
           <div>
             <span class="banner-label">CURRENT LOCATION</span>
-            <h2 id="weatherCity">Pune, India</h2>
-            <div class="current-temp">--<span>°C</span></div>
+            <div class="city-title"><h2 id="weatherCity">Loading weather…</h2><button type="button" id="saveCityBtn" class="save-city" aria-pressed="false" disabled>☆ Save city</button></div>
+            <div class="current-temp" aria-label="Current temperature">--<span>°C</span></div>
             <h2>--</h2>
             <p>Loading live weather...</p>
           </div>
           <div class="current-art">🌤️</div>
         </div>
+
+        <div class="saved-section"><h3>Favourite cities</h3><div id="savedCityChips" class="saved-chips" aria-label="Saved cities"></div></div>
 
         <div class="section-heading"><div><span class="eyebrow">WEATHER PARAMETERS</span><h2>Today's conditions</h2></div><span class="demo-label">LIVE DATA</span></div>
 
@@ -531,21 +533,13 @@
 
         <form class="location-search" id="locationForm">
           <span>⌕</span>
-          <input id="locationInput" type="text" placeholder="Enter a city name..." required>
+          <input id="locationInput" aria-label="City to save" type="text" placeholder="Enter a city name..." required>
           <button class="primary-btn" type="submit">+ Add location</button>
         </form>
 
-        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Saved locations</h2></div><span class="demo-label" id="locationCount">1 LOCATION</span></div>
+        <div class="section-heading"><div><span class="eyebrow">YOUR COLLECTION</span><h2>Saved locations</h2></div><span class="demo-label" id="locationCount">0 LOCATIONS</span></div>
 
-        <div class="locations-grid" id="locationsGrid">
-          <article class="location-card">
-            <div class="location-top"><span>📍</span><span class="demo-label">DEFAULT</span></div>
-            <h3>Pune</h3><small>Maharashtra, India</small>
-            <div class="location-weather"><span>🌤️</span><strong>28°</strong></div>
-            <p>Select View weather for live data</p>
-            <button class="text-btn" data-city="Pune">View weather →</button>
-          </article>
-        </div>
+        <div class="locations-grid" id="locationsGrid"></div>
       </section>
 
       <!-- FORECAST -->
@@ -556,6 +550,7 @@
         <div class="panel">
           <span class="eyebrow">HOURLY FORECAST</span>
           <div class="hourly-grid"></div>
+          <h2 class="hourly-chart-title">Next 24 hours · temperature</h2><div id="hourlyChart" class="hourly-chart" aria-label="Next 24 hours temperature bar chart"></div>
         </div>
         <div class="panel weekly-panel">
           <span class="eyebrow">7-DAY FORECAST</span>
